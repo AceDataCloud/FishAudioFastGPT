@@ -81,13 +81,13 @@ const batchHandler = createToolHandler({
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataFishAudio',
-    version: '0.2.2',
+    version: '0.2.3',
     name: { en: 'Ace Data Cloud Fish Audio', 'zh-CN': 'Ace Data Cloud Fish Audio 语音' },
     description: {
       en: 'Generate audio with Fish Audio through Ace Data Cloud and retrieve the same task.',
       'zh-CN': '通过 Ace Data Cloud Fish Audio 语音生成并查询同一任务。'
     },
-    versionDescription: { en: 'Use product artwork for the plugin icon', 'zh-CN': '使用产品专属图标' },
+    versionDescription: { en: 'Update bundled Zod to 4.6.6', 'zh-CN': '升级包内 Zod 至 4.6.6' },
     author: 'Ace Data Cloud',
     repoUrl: 'https://github.com/AceDataCloud/FishAudioFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/FishAudioFastGPT#quick-start',
