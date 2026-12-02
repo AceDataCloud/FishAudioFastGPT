@@ -27,15 +27,17 @@ const outputSchema = z.object({
   costCredits: z.number().nullable().meta({ title: 'Reported Credits' } satisfies OutputSchemaMetaType)
 });
 
+const generateInput = z.object({
+  text: z.string().trim().min(1).max(10000).meta({ title: 'Text', isToolParam: true } satisfies InputSchemaMetaType),
+  model: z.string().trim().min(1).max(256).default('s2-pro').meta({ title: 'Model' } satisfies InputSchemaMetaType),
+  format: z.string().trim().min(1).max(256).default('mp3').meta({ title: 'Format' } satisfies InputSchemaMetaType),
+});
+
 const generateHandler = createToolHandler({
-  inputSchema: z.object({
-    text: z.string().trim().min(1).max(10000).meta({ title: 'Text', isToolParam: true } satisfies InputSchemaMetaType),
-    model: z.string().trim().min(1).max(256).default('s2-pro').meta({ title: 'Model' } satisfies InputSchemaMetaType),
-    format: z.string().trim().min(1).max(256).default('mp3').meta({ title: 'Format' } satisfies InputSchemaMetaType),
-  }),
+  inputSchema: generateInput,
   outputSchema,
   secretSchema,
-  handler: async (input, ctx) => submitGeneration(input, ctx.secrets?.apiKey ?? '')
+  handler: async (input, ctx) => submitGeneration(generateInput.parse(input), ctx.secrets?.apiKey ?? '')
 });
 
 const retrieveHandler = createToolHandler({
@@ -81,13 +83,13 @@ const batchHandler = createToolHandler({
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataFishAudio',
-    version: '0.2.3',
+    version: '0.2.4',
     name: { en: 'Ace Data Cloud Fish Audio', 'zh-CN': 'Ace Data Cloud Fish Audio 语音' },
     description: {
       en: 'Generate audio with Fish Audio through Ace Data Cloud and retrieve the same task.',
       'zh-CN': '通过 Ace Data Cloud Fish Audio 语音生成并查询同一任务。'
     },
-    versionDescription: { en: 'Update bundled Zod to 4.6.6', 'zh-CN': '升级包内 Zod 至 4.6.6' },
+    versionDescription: { en: 'Honor generation defaults in the FastGPT host', 'zh-CN': '兼容 FastGPT 宿主的生成默认值' },
     author: 'Ace Data Cloud',
     repoUrl: 'https://github.com/AceDataCloud/FishAudioFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/FishAudioFastGPT#quick-start',
