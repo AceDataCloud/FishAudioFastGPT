@@ -24,7 +24,8 @@ const outputSchema = z.object({
   status: z.enum(['pending', 'succeeded', 'failed']).meta({ title: 'Task status' } satisfies OutputSchemaMetaType),
   success: z.boolean().meta({ title: 'Succeeded' } satisfies OutputSchemaMetaType),
   mediaUrls: z.array(z.string()).meta({ title: 'Media URLs' } satisfies OutputSchemaMetaType),
-  costCredits: z.number().nullable().meta({ title: 'Reported Credits' } satisfies OutputSchemaMetaType)
+  costCredits: z.number().nullable().meta({ title: 'Reported Credits' } satisfies OutputSchemaMetaType),
+  errorCode: z.literal('missing_audio').optional().meta({ title: 'Error code' } satisfies OutputSchemaMetaType)
 });
 
 const generateInput = z.object({
@@ -65,6 +66,7 @@ const batchOutputSchema = z.object({
     success: z.boolean(),
     mediaUrls: z.array(z.string()),
     costCredits: z.number().nullable(),
+    errorCode: z.literal('missing_audio').optional(),
   })).meta({ title: 'Tasks' } satisfies OutputSchemaMetaType)
 });
 
@@ -83,13 +85,13 @@ const batchHandler = createToolHandler({
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataFishAudio',
-    version: '0.2.4',
+    version: '0.2.5',
     name: { en: 'Ace Data Cloud Fish Audio', 'zh-CN': 'Ace Data Cloud Fish Audio 语音' },
     description: {
       en: 'Generate audio with Fish Audio through Ace Data Cloud and retrieve the same task.',
       'zh-CN': '通过 Ace Data Cloud Fish Audio 语音生成并查询同一任务。'
     },
-    versionDescription: { en: 'Honor generation defaults in the FastGPT host', 'zh-CN': '兼容 FastGPT 宿主的生成默认值' },
+    versionDescription: { en: 'Verify completed audio and the original task', 'zh-CN': '核对已完成语音与原任务' },
     author: 'Ace Data Cloud',
     repoUrl: 'https://github.com/AceDataCloud/FishAudioFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/FishAudioFastGPT#quick-start',

@@ -6,7 +6,7 @@ Generate audio and retrieve the result in a FastGPT workflow. [简体中文](REA
 
 ### 1. Install
 
-Use FastGPT 4.15 or later. Once published, search FastGPT Marketplace for **Ace Data Cloud Fish Audio** and verify the author is **Ace Data Cloud**. Before listing, a business or self-hosted administrator can build and upload this repository's .pkg. FastGPT Cloud does not currently allow direct custom plugin uploads.
+Use FastGPT 4.15 or later. Search the [FastGPT Marketplace](https://cloud.fastgpt.io/config/tool/marketplace) for **Ace Data Cloud Fish Audio** by **Ace Data Cloud**. Use 0.2.5 or later for the completed audio and task checks described below. If the Marketplace still offers an older version, a system administrator can install the [author release package](https://github.com/AceDataCloud/FishAudioFastGPT/releases/latest). Team installation requires a team administrator or owner, a FastGPT commercial license, and the team plugin upload setting. [FastGPT installation guide](https://github.com/labring/FastGPT/blob/main/document/content/plugin/team-installation.mdx)
 
 ### 2. Get an API key
 
@@ -27,7 +27,7 @@ In **Studio → Create Agent → Workflow**, start with **Process starts**. From
 
 For **Retrieve task → Task ID**, choose **Variable Reference → Generate audio → Task ID**. In **Assigned Reply**, insert the Retrieve task outputs (status, success, taskId, mediaUrls, and costCredits) with the variable picker. Choose **Save Only**, then **Run Preview** once. If status is pending, save taskId. To check later, create a separate **Process starts → Retrieve task → Basic / Assigned Reply** workflow and enter that same ID. Running the generation workflow again submits and bills another generation.
 
-When status is succeeded and success is true, open a link from mediaUrls. Match the task ID and reported Credits with Ace Data Cloud request history; pricing and your package exchange rate may change.
+When status is succeeded and success is true, play the audio from mediaUrls. A finished task without an audio URL returns failed with `missing_audio`. Match the task ID and reported Credits with Ace Data Cloud request history.
 
 The FastGPT screenshots below show installation and a **read-only query of a previously generated task**. They do not show a new FastGPT generation.
 
@@ -39,7 +39,7 @@ The FastGPT screenshots below show installation and a **read-only query of a pre
 
 For several existing tasks, **Retrieve tasks** accepts 1–20 Task IDs and queries them in one read-only call. Check each item’s status; a batch is complete only when all items succeed. This does not submit new generation.
 
-A batch stays pending if a requested task is missing or a returned task ID cannot be matched. Verify the existing IDs; do not submit generation again.
+A batch stays pending if the response omits a requested task. A response with foreign or duplicate task records is rejected. Verify the original IDs and query them again.
 
 ### 4. Copyable no-key example
 
